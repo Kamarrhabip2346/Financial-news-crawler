@@ -1,3 +1,4 @@
+import copy
 import json
 import os
 
@@ -22,7 +23,7 @@ DEFAULT_CONFIG = {
 def load_config(path: str = "config.json") -> dict:
     if not os.path.exists(path):
         save_config(DEFAULT_CONFIG, path)
-        return DEFAULT_CONFIG.copy()
+        return copy.deepcopy(DEFAULT_CONFIG)
     with open(path, "r") as f:
         return json.load(f)
 

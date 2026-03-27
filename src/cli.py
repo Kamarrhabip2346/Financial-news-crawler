@@ -3,6 +3,8 @@ import logging
 import click
 from src.config import load_config, save_config
 from src.db import Database
+from src.pipeline import run_crawl
+from src.scheduler import start_scheduler
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 
@@ -69,6 +71,31 @@ def list_stocks(ctx):
     click.echo("Watchlist:")
     for stock in config["watchlist"]:
         click.echo(f"  {stock['ticker']} — {stock['name']}")
+
+
+@cli.command()
+@click.pass_context
+def run(ctx):
+    """Run a single crawl cycle now."""
+    config = load_config(ctx.obj["config_path"])
+    if not config["watchlist"]:
+        click.echo("Watchlist is empty. Add stocks first with: crawler add <TICKER> <NAME>")
+        return
+    click.echo("Running crawl...")
+    run_crawl(config, ctx.obj["db_path"])
+    click.echo("Crawl complete.")
+
+
+@cli.command()
+@click.pass_context
+def start(ctx):
+    """Start the scheduled crawler."""
+    config = load_config(ctx.obj["config_path"])
+    if not config["watchlist"]:
+        click.echo("Watchlist is empty. Add stocks first with: crawler add <TICKER> <NAME>")
+        return
+    click.echo(f"Starting scheduler (every {config['schedule_interval_minutes']} minutes)...")
+    start_scheduler(ctx.obj["config_path"], ctx.obj["db_path"])
 
 
 @cli.command()

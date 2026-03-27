@@ -8,7 +8,7 @@
 
 **Tech Stack:** Python 3.11+, feedparser, anthropic, click, apscheduler, python-dotenv, sqlite3 (stdlib), smtplib (stdlib)
 
-## Progress (updated 2026-03-26)
+## Progress (updated 2026-03-27)
 
 | Task | Status | Tests | Notes |
 |------|--------|-------|-------|
@@ -19,12 +19,12 @@
 | 5. Keyword filter | DONE | 5/5 pass | src/filter.py — ticker + company name word-boundary matching |
 | 6. AI scorer | DONE | 6/6 pass | src/scorer.py — Claude Haiku batch scoring |
 | 7. Email sender | DONE | 4/4 pass | src/emailer.py — digest formatter + SMTP |
-| 8. CLI interface | DONE | 4/6 pass | src/cli.py, main.py — 2 tests have pytest isolation issue (pass individually) |
+| 8. CLI interface | DONE | 6/6 pass | src/cli.py, main.py — includes run + start commands |
 | 9. Crawl pipeline | DONE | 3/3 pass | src/pipeline.py — full pipeline wiring |
-| 10. Scheduler | TODO | — | src/scheduler.py — APScheduler + `start` command |
-| 11. E2E smoke test | TODO | — | Full suite run + manual smoke test |
+| 10. Scheduler | DONE | — | src/scheduler.py — APScheduler + `start` command |
+| 11. E2E smoke test | DONE | 39/39 pass | All tests pass, CLI isolation bug fixed (deepcopy) |
 
-**Total: 33 tests passing.** Remaining: Task 10 (scheduler) and Task 11 (smoke test). CLI test isolation bug needs investigation.
+**Total: 39 tests passing. All 11 tasks complete.**
 
 ---
 
